@@ -58,6 +58,17 @@ body {
   padding: 18px 18px 8px;
 }
 
+.header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.header-copy {
+  min-width: 0;
+}
+
 .eyebrow {
   margin: 0;
   font-size: 0.78rem;
@@ -79,6 +90,46 @@ h1 {
   max-width: 90ch;
   color: var(--muted);
   line-height: 1.4;
+}
+
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.fullscreen-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.exit-btn {
+  background: #fff7f7;
+  border-color: #ddc2c2;
+  color: #7c3535;
+}
+
+.exit-btn:hover {
+  background: #fff3f3;
+}
+
+.app-message {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 18px 8px;
+}
+
+.app-message p {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #d9cfb7;
+  background: #fff9ed;
+  color: #5d4f29;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  line-height: 1.35;
 }
 
 .app-grid {
@@ -399,6 +450,128 @@ input:focus-visible {
   font-size: 0.86rem;
 }
 
+.app-footer p {
+  margin: 0;
+}
+
+.deep-note {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: #4f6679;
+}
+
+.deep-note a {
+  color: #1f5c83;
+  text-decoration: none;
+}
+
+.deep-note a:hover,
+.deep-note a:focus-visible {
+  text-decoration: underline;
+}
+
+.corner-credit {
+  position: fixed;
+  right: max(10px, env(safe-area-inset-right));
+  bottom: max(8px, env(safe-area-inset-bottom));
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: #2f4758;
+  opacity: 0.33;
+  pointer-events: none;
+  user-select: none;
+  z-index: 5;
+}
+
+@media (min-width: 2200px) and (min-height: 1300px) {
+  .app-header,
+  .app-grid,
+  .app-footer,
+  .app-message {
+    max-width: 1780px;
+  }
+
+  .subtitle {
+    max-width: 100ch;
+  }
+
+  .app-grid {
+    grid-template-columns: minmax(560px, 1.32fr) minmax(380px, 1fr) minmax(380px, 1fr);
+    gap: 16px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .panel-help {
+    font-size: 0.95rem;
+  }
+}
+
+@media (min-width: 3000px) and (min-height: 1300px) {
+  .app-header,
+  .app-grid,
+  .app-footer,
+  .app-message {
+    max-width: 2280px;
+  }
+
+  .app-grid {
+    grid-template-columns: minmax(700px, 1.35fr) minmax(470px, 1fr) minmax(470px, 1fr);
+    gap: 18px;
+  }
+
+  .subtitle {
+    max-width: 112ch;
+  }
+}
+
+@media (max-width: 1600px) {
+  .app-header,
+  .app-grid,
+  .app-footer,
+  .app-message {
+    max-width: 1400px;
+  }
+
+  .app-grid {
+    grid-template-columns: minmax(430px, 1.25fr) minmax(300px, 1fr) minmax(300px, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (max-height: 1100px) and (min-width: 1200px) {
+  .app-header {
+    padding: 14px 16px 6px;
+  }
+
+  .app-grid {
+    padding: 8px 16px 14px;
+    gap: 10px;
+  }
+
+  .panel {
+    padding: 12px;
+  }
+
+  .panel-help {
+    margin: 6px 0 10px;
+    font-size: 0.88rem;
+  }
+
+  .symptom {
+    padding: 8px;
+  }
+
+  .card,
+  .result-block,
+  .rules {
+    padding: 9px;
+  }
+}
+
 @media (max-width: 1220px) {
   .app-grid {
     grid-template-columns: 1fr 1fr;
@@ -409,7 +582,24 @@ input:focus-visible {
   }
 }
 
+@media (max-width: 980px) {
+  .header-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .fullscreen-btn,
+  .exit-btn {
+    align-self: flex-start;
+  }
+}
+
 @media (max-width: 760px) {
+  .header-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
   .app-header {
     padding: 14px 12px 6px;
   }
@@ -427,6 +617,18 @@ input:focus-visible {
     flex-direction: column;
     align-items: stretch;
   }
+
+  .fullscreen-btn {
+    width: 100%;
+  }
+
+  .header-actions {
+    width: 100%;
+  }
+
+  .exit-btn {
+    width: 100%;
+  }
 }
 
   </style>
@@ -435,13 +637,26 @@ input:focus-visible {
   <a class="skip-link" href="#painelResultado">Saltar para o painel de resultado</a>
 
   <header class="app-header">
-    <p class="eyebrow">Modelo Pedagógico</p>
-    <h1>Painel de Decisão Guiada para Classificação Neoclássica das Afasias</h1>
-    <p class="subtitle">
-      Selecione os sinais clínicos na checklist, compare a compatibilidade entre os tipos clássicos de afasia
-      e revele o diagnóstico definitivo com explicação das regras.
-    </p>
+    <div class="header-row">
+      <div class="header-copy">
+        <p class="eyebrow">Modelo Pedagógico</p>
+        <h1>Painel de Decisão Guiada para Classificação Neoclássica das Afasias</h1>
+        <p class="subtitle">
+          Selecione os sinais clínicos na checklist, compare a compatibilidade entre os tipos clássicos de afasia
+          e revele o diagnóstico definitivo com explicação das regras.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button id="fullscreenBtn" type="button" class="ghost-btn fullscreen-btn" aria-pressed="false">
+          Ver em ecrã inteiro
+        </button>
+        <button id="exitBtn" type="button" class="ghost-btn exit-btn">
+          Sair
+        </button>
+      </div>
+    </div>
   </header>
+  <div id="appMessage" class="app-message" role="status" aria-live="polite" hidden></div>
 
   <main class="app-grid" aria-label="Painel principal de classificação">
     <section class="panel" aria-labelledby="tituloChecklist">
@@ -468,8 +683,10 @@ input:focus-visible {
   </main>
 
   <footer class="app-footer">
-    Ferramenta educativa para treino clínico. Não substitui avaliação neuropsicológica formal.
+    <p>Ferramenta educativa para treino clínico. Não substitui avaliação neuropsicológica formal.</p>
+    <p class="deep-note">Para aprofundar mais: <a href="https://luiscunhacsc.github.io/Modelo-de-Dupla-Via-Neuropsicologia/" target="_blank" rel="noopener noreferrer">Modelo Neurocognitivo de Processamento da Linguagem (Modelo de Dupla Via)</a></p>
   </footer>
+  <p class="corner-credit" aria-hidden="true">(C) LSC 2026</p>
 
   <script>
 "use strict";
@@ -764,8 +981,13 @@ const ui = {
   resultContainer: document.getElementById("resultContainer"),
   rulesContainer: document.getElementById("rulesContainer"),
   definitiveBtn: document.getElementById("definitiveBtn"),
-  resetBtn: document.getElementById("resetBtn")
+  resetBtn: document.getElementById("resetBtn"),
+  fullscreenBtn: document.getElementById("fullscreenBtn"),
+  exitBtn: document.getElementById("exitBtn"),
+  appMessage: document.getElementById("appMessage")
 };
+
+let messageTimeoutId = null;
 
 function buildChecklist() {
   ui.checklistForm.innerHTML = SYMPTOMS.map((symptom) => {
@@ -965,6 +1187,84 @@ function escapeHtml(text) {
     .replaceAll("'", "&#39;");
 }
 
+function isFullscreenActive() {
+  return Boolean(document.fullscreenElement);
+}
+
+function updateFullscreenControl() {
+  if (!ui.fullscreenBtn) {
+    return;
+  }
+
+  const active = isFullscreenActive();
+  const label = active ? "Sair de ecrã inteiro" : "Ver em ecrã inteiro";
+  ui.fullscreenBtn.textContent = label;
+  ui.fullscreenBtn.setAttribute("aria-pressed", String(active));
+  ui.fullscreenBtn.setAttribute("aria-label", label);
+}
+
+function showAppMessage(message) {
+  if (!ui.appMessage) {
+    return;
+  }
+
+  ui.appMessage.hidden = false;
+  ui.appMessage.innerHTML = `<p>${escapeHtml(message)}</p>`;
+
+  if (messageTimeoutId) {
+    window.clearTimeout(messageTimeoutId);
+  }
+
+  messageTimeoutId = window.setTimeout(() => {
+    if (!ui.appMessage) {
+      return;
+    }
+    ui.appMessage.hidden = true;
+    ui.appMessage.textContent = "";
+    messageTimeoutId = null;
+  }, 6000);
+}
+
+async function toggleFullscreen() {
+  if (!document.fullscreenEnabled) {
+    return;
+  }
+
+  try {
+    if (isFullscreenActive()) {
+      await document.exitFullscreen();
+      return;
+    }
+
+    await document.documentElement.requestFullscreen();
+  } catch (error) {
+    console.error("Não foi possível alternar para ecrã inteiro.", error);
+  }
+}
+
+async function closeApplication() {
+  const shouldExit = window.confirm("Pretende sair da aplicação?");
+  if (!shouldExit) {
+    return;
+  }
+
+  try {
+    if (isFullscreenActive()) {
+      await document.exitFullscreen();
+    }
+  } catch (error) {
+    console.error("Erro ao sair de ecrã inteiro antes de fechar.", error);
+  }
+
+  window.close();
+
+  window.setTimeout(() => {
+    if (!window.closed) {
+      showAppMessage("O browser bloqueou o fecho automático. Para sair, feche este separador ou janela.");
+    }
+  }, 160);
+}
+
 function render() {
   const scores = scoreAfasia(state.values);
   buildCards(scores);
@@ -999,6 +1299,22 @@ function init() {
   });
 
   ui.resetBtn.addEventListener("click", resetChecklist);
+
+  if (!document.fullscreenEnabled && ui.fullscreenBtn) {
+    ui.fullscreenBtn.hidden = true;
+  } else if (ui.fullscreenBtn) {
+    ui.fullscreenBtn.addEventListener("click", () => {
+      void toggleFullscreen();
+    });
+    document.addEventListener("fullscreenchange", updateFullscreenControl);
+    updateFullscreenControl();
+  }
+
+  if (ui.exitBtn) {
+    ui.exitBtn.addEventListener("click", () => {
+      void closeApplication();
+    });
+  }
 
   render();
 }
