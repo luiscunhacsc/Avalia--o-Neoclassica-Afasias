@@ -1,0 +1,1011 @@
+﻿<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Decisão Guiada | Classificação Neoclássica das Afasias</title>
+  <style>
+:root {
+  --bg-top: #f2f8f6;
+  --bg-bottom: #e7edf4;
+  --surface: #ffffff;
+  --line: #c9d6e1;
+  --text: #152332;
+  --muted: #3f566b;
+  --primary: #0d7d67;
+  --primary-strong: #0a6654;
+  --primary-soft: #e0f4ee;
+  --focus: #1f8aee;
+  --warning: #c97f06;
+  --danger: #a53434;
+  --shadow: 0 8px 24px rgba(21, 35, 50, 0.08);
+  --radius: 14px;
+  --font-head: "Aptos Display", "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-body: "Aptos", "Segoe UI", "Calibri", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--text);
+  background: radial-gradient(circle at 15% 0%, var(--bg-top) 0%, var(--bg-bottom) 100%);
+}
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 8px;
+  background: #002942;
+  color: #ffffff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+.app-header {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 18px 18px 8px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2f5f79;
+}
+
+h1 {
+  margin: 4px 0 8px;
+  font-family: var(--font-head);
+  line-height: 1.15;
+  font-size: clamp(1.35rem, 1.35vw + 1rem, 2rem);
+}
+
+.subtitle {
+  margin: 0;
+  max-width: 90ch;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.app-grid {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 10px 18px 18px;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  align-items: start;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.panel-help {
+  margin: 7px 0 12px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ghost-btn,
+.primary-btn {
+  border-radius: 10px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.ghost-btn {
+  background: #f7fbff;
+  border: 1px solid #b7ccdc;
+  color: #24475f;
+  padding: 7px 11px;
+}
+
+.primary-btn {
+  margin-top: 12px;
+  width: 100%;
+  border: 1px solid transparent;
+  background: linear-gradient(180deg, #0f8c72 0%, var(--primary-strong) 100%);
+  color: #ffffff;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+}
+
+.ghost-btn:hover,
+.primary-btn:hover {
+  filter: brightness(0.97);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.checklist {
+  display: grid;
+  gap: 10px;
+}
+
+.symptom {
+  border: 1px solid #d7e1ea;
+  border-radius: 12px;
+  margin: 0;
+  padding: 10px;
+}
+
+.symptom legend {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 700;
+  padding: 0 6px;
+}
+
+.tip-btn {
+  width: 24px;
+  height: 24px;
+  border: 1px solid #9db2c2;
+  border-radius: 50%;
+  background: #f3f8fd;
+  color: #1a4f72;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: help;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tip-btn::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -4px);
+  bottom: 120%;
+  width: min(280px, 80vw);
+  background: #183a53;
+  color: #ffffff;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  padding: 8px 9px;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(10, 30, 47, 0.3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms ease;
+  text-align: left;
+  z-index: 12;
+}
+
+.tip-btn:hover::after,
+.tip-btn:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.option-group {
+  margin-top: 8px;
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #d2dce5;
+  border-radius: 9px;
+  background: #fcfdff;
+  padding: 6px 8px;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.option input[type="radio"] {
+  accent-color: var(--primary);
+  margin: 0;
+}
+
+.option:has(input:checked) {
+  background: var(--primary-soft);
+  border-color: #7fb6a7;
+}
+
+.symptom-note {
+  margin: 8px 0 0;
+  font-size: 0.81rem;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.cards {
+  display: grid;
+  gap: 10px;
+}
+
+.card {
+  border: 1px solid #d4e0ea;
+  border-radius: 12px;
+  padding: 10px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbfe 100%);
+}
+
+.card.top {
+  border-color: #8bb9a9;
+  box-shadow: inset 0 0 0 1px #c7e5db;
+}
+
+.card-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.percent {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #174a68;
+}
+
+.progress-track {
+  margin-top: 8px;
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: #dce7f0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #139475 0%, #1c6c96 100%);
+  border-radius: inherit;
+}
+
+.card-note {
+  margin: 8px 0 0;
+  font-size: 0.83rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.result {
+  display: grid;
+  gap: 10px;
+}
+
+.result-block {
+  border: 1px solid #d6e0ea;
+  border-radius: 12px;
+  background: #fbfdff;
+  padding: 10px;
+}
+
+.result-label {
+  margin: 0 0 4px;
+  color: #2e5b75;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.result h3,
+.result h4 {
+  margin: 0;
+}
+
+.result h3 {
+  font-size: 1.04rem;
+}
+
+.result p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.result ul,
+.rules ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.result li,
+.rules li {
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  margin-left: 6px;
+  background: #e4f5ef;
+  color: #165848;
+}
+
+.rules {
+  margin-top: 10px;
+  border: 1px solid #cedce8;
+  border-radius: 12px;
+  background: #f7fbff;
+  padding: 10px;
+}
+
+.rule-pass {
+  color: #0f6c56;
+  font-weight: 600;
+}
+
+.rule-fail {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.app-footer {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 18px 18px;
+  color: #3f5569;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 1220px) {
+  .app-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #painelResultado {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-header {
+    padding: 14px 12px 6px;
+  }
+
+  .app-grid {
+    grid-template-columns: 1fr;
+    padding: 8px 12px 14px;
+  }
+
+  .option-group {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#painelResultado">Saltar para o painel de resultado</a>
+
+  <header class="app-header">
+    <p class="eyebrow">Modelo Pedagógico</p>
+    <h1>Painel de Decisão Guiada para Classificação Neoclássica das Afasias</h1>
+    <p class="subtitle">
+      Selecione os sinais clínicos na checklist, compare a compatibilidade entre os tipos clássicos de afasia
+      e revele o diagnóstico definitivo com explicação das regras.
+    </p>
+  </header>
+
+  <main class="app-grid" aria-label="Painel principal de classificação">
+    <section class="panel" aria-labelledby="tituloChecklist">
+      <div class="panel-top">
+        <h2 id="tituloChecklist">1) Checklist de Sintomas</h2>
+        <button id="resetBtn" type="button" class="ghost-btn">Repor checklist</button>
+      </div>
+      <p class="panel-help">Cada alteração recalcula o score em tempo real. Use tabulação e setas para navegar pelos radios.</p>
+      <form id="checklistForm" class="checklist" novalidate></form>
+    </section>
+
+    <section class="panel" aria-labelledby="tituloCards">
+      <h2 id="tituloCards">2) Tipos e Compatibilidade (%)</h2>
+      <p class="panel-help">Cards ordenados automaticamente do perfil mais para o menos compatível.</p>
+      <div id="cardsContainer" class="cards"></div>
+    </section>
+
+    <aside id="painelResultado" class="panel" aria-labelledby="tituloResultado">
+      <h2 id="tituloResultado">3) Diagnóstico e Justificação</h2>
+      <div id="resultContainer" class="result" aria-live="polite" aria-atomic="true"></div>
+      <button id="definitiveBtn" type="button" class="primary-btn">Mostrar diagnóstico definitivo</button>
+      <div id="rulesContainer" class="rules" hidden></div>
+    </aside>
+  </main>
+
+  <footer class="app-footer">
+    Ferramenta educativa para treino clínico. Não substitui avaliação neuropsicológica formal.
+  </footer>
+
+  <script>
+"use strict";
+
+const APHASIA_TYPES = [
+  {
+    id: "broca",
+    label: "Broca",
+    summary: "Perfil tipicamente não fluente, com compreensão melhor do que a repetição."
+  },
+  {
+    id: "wernicke",
+    label: "Wernicke",
+    summary: "Perfil fluente com défice relevante de compreensão e parafasias semânticas."
+  },
+  {
+    id: "transcortical_motor",
+    label: "Transcortical Motora",
+    summary: "Padrão não fluente com repetição mais preservada do que na Broca."
+  },
+  {
+    id: "transcortical_sensory",
+    label: "Transcortical Sensitiva",
+    summary: "Fala fluente, compreensão frágil e repetição relativamente preservada."
+  },
+  {
+    id: "conduction",
+    label: "Condução",
+    summary: "Fala fluente e compreensão boa, com dificuldade desproporcional na repetição."
+  },
+  {
+    id: "global",
+    label: "Global",
+    summary: "Compromisso extenso: fluência, compreensão e repetição globalmente baixas."
+  },
+  {
+    id: "anomic",
+    label: "Anómica",
+    summary: "Fluência e compreensão preservadas, com anomia em destaque."
+  }
+];
+
+const SYMPTOMS = [
+  {
+    id: "fluency",
+    label: "Fluência verbal espontânea",
+    help: "Observe ritmo, extensão de frase e iniciativa de fala em conversa livre.",
+    pedagogic: "Dica: peça descrição de uma rotina diária por 60-90 segundos.",
+    weight: 3,
+    options: [
+      { value: 0, label: "Muito reduzida" },
+      { value: 1, label: "Intermédia" },
+      { value: 2, label: "Preservada" }
+    ]
+  },
+  {
+    id: "naming",
+    label: "Nomeação",
+    help: "Considere nomeação por confronto visual e latência para resposta correta.",
+    pedagogic: "Dica: use itens de alta e baixa frequência lexical.",
+    weight: 2,
+    options: [
+      { value: 0, label: "Muito comprometida" },
+      { value: 1, label: "Moderadamente comprometida" },
+      { value: 2, label: "Quase preservada" }
+    ]
+  },
+  {
+    id: "repetition",
+    label: "Repetição",
+    help: "Teste repetição de palavras curtas, frases e pseudopalavras.",
+    pedagogic: "Dica: aumente gradualmente o comprimento da frase repetida.",
+    weight: 3,
+    options: [
+      { value: 0, label: "Muito comprometida" },
+      { value: 1, label: "Parcialmente preservada" },
+      { value: 2, label: "Preservada" }
+    ]
+  },
+  {
+    id: "comprehension",
+    label: "Compreensão auditiva",
+    help: "Avalie ordens simples e complexas para separar compreensão lexical e sintática.",
+    pedagogic: "Dica: combine ordens de 1 e 2 passos com perguntas de sim/não.",
+    weight: 3,
+    options: [
+      { value: 0, label: "Muito comprometida" },
+      { value: 1, label: "Parcialmente preservada" },
+      { value: 2, label: "Preservada" }
+    ]
+  },
+  {
+    id: "phonemic",
+    label: "Parafasia fonémica",
+    help: "Substituições/omissões de fonemas com intenção lexical preservada.",
+    pedagogic: "Dica: observe trocas sonoras em nomeação e repetição.",
+    weight: 1.5,
+    options: [
+      { value: 0, label: "Ausente" },
+      { value: 1, label: "Ocasional" },
+      { value: 2, label: "Frequente" }
+    ]
+  },
+  {
+    id: "semantic",
+    label: "Parafasia semântica/jargão",
+    help: "Trocas semânticas e produção de fala com baixa inteligibilidade semântica.",
+    pedagogic: "Dica: compare discurso espontâneo com tarefas de nomeação.",
+    weight: 1.5,
+    options: [
+      { value: 0, label: "Ausente" },
+      { value: 1, label: "Ocasional" },
+      { value: 2, label: "Frequente" }
+    ]
+  },
+  {
+    id: "articulatory",
+    label: "Esforço articulatório",
+    help: "Presença de fala laboriosa, pausas motoras e tentativa articulatória evidente.",
+    pedagogic: "Dica: diferencie baixa fluência linguística de limitação motora de fala.",
+    weight: 2,
+    options: [
+      { value: 0, label: "Ausente" },
+      { value: 1, label: "Moderado" },
+      { value: 2, label: "Marcado" }
+    ]
+  },
+  {
+    id: "echolalia",
+    label: "Ecolalia",
+    help: "Tendência para repetir estímulos verbais sem solicitação explícita.",
+    pedagogic: "Dica: monitorize repetição automática durante perguntas abertas.",
+    weight: 1.5,
+    options: [
+      { value: 0, label: "Ausente" },
+      { value: 1, label: "Ocasional" },
+      { value: 2, label: "Frequente" }
+    ]
+  }
+];
+
+const PROFILES = {
+  broca: {
+    fluency: 0,
+    comprehension: 2,
+    repetition: 0,
+    naming: 1,
+    phonemic: 1,
+    semantic: 0,
+    articulatory: 2,
+    echolalia: 0
+  },
+  wernicke: {
+    fluency: 2,
+    comprehension: 0,
+    repetition: 0,
+    naming: 0,
+    phonemic: 1,
+    semantic: 2,
+    articulatory: 0,
+    echolalia: 0
+  },
+  transcortical_motor: {
+    fluency: 0,
+    comprehension: 2,
+    repetition: 2,
+    naming: 1,
+    phonemic: 0,
+    semantic: 0,
+    articulatory: 2,
+    echolalia: 1
+  },
+  transcortical_sensory: {
+    fluency: 2,
+    comprehension: 0,
+    repetition: 2,
+    naming: 0,
+    phonemic: 1,
+    semantic: 2,
+    articulatory: 0,
+    echolalia: 2
+  },
+  conduction: {
+    fluency: 2,
+    comprehension: 2,
+    repetition: 0,
+    naming: 1,
+    phonemic: 2,
+    semantic: 0,
+    articulatory: 0,
+    echolalia: 0
+  },
+  global: {
+    fluency: 0,
+    comprehension: 0,
+    repetition: 0,
+    naming: 0,
+    phonemic: 0,
+    semantic: 0,
+    articulatory: 2,
+    echolalia: 0
+  },
+  anomic: {
+    fluency: 2,
+    comprehension: 2,
+    repetition: 2,
+    naming: 1,
+    phonemic: 0,
+    semantic: 1,
+    articulatory: 0,
+    echolalia: 0
+  }
+};
+
+const RULES = {
+  broca: {
+    ruleText: "Não fluente + compreensão relativamente preservada + repetição comprometida.",
+    core: [
+      { label: "Fluência reduzida", test: (v) => v.fluency <= 1 },
+      { label: "Compreensão relativamente preservada", test: (v) => v.comprehension >= 1 },
+      { label: "Repetição comprometida", test: (v) => v.repetition <= 1 }
+    ],
+    support: [{ label: "Esforço articulatório presente", test: (v) => v.articulatory >= 1 }]
+  },
+  wernicke: {
+    ruleText: "Fluente + compreensão comprometida + repetição comprometida.",
+    core: [
+      { label: "Fluência preservada", test: (v) => v.fluency >= 1 },
+      { label: "Compreensão comprometida", test: (v) => v.comprehension <= 1 },
+      { label: "Repetição comprometida", test: (v) => v.repetition <= 1 }
+    ],
+    support: [{ label: "Parafasia semântica/jargão presente", test: (v) => v.semantic >= 1 }]
+  },
+  transcortical_motor: {
+    ruleText: "Não fluente + compreensão preservada + repetição preservada.",
+    core: [
+      { label: "Fluência reduzida", test: (v) => v.fluency <= 1 },
+      { label: "Compreensão preservada", test: (v) => v.comprehension >= 1 },
+      { label: "Repetição preservada", test: (v) => v.repetition >= 1 }
+    ],
+    support: [{ label: "Esforço articulatório presente", test: (v) => v.articulatory >= 1 }]
+  },
+  transcortical_sensory: {
+    ruleText: "Fluente + compreensão comprometida + repetição preservada.",
+    core: [
+      { label: "Fluência preservada", test: (v) => v.fluency >= 1 },
+      { label: "Compreensão comprometida", test: (v) => v.comprehension <= 1 },
+      { label: "Repetição preservada", test: (v) => v.repetition >= 1 }
+    ],
+    support: [{ label: "Ecolalia presente", test: (v) => v.echolalia >= 1 }]
+  },
+  conduction: {
+    ruleText: "Fluente + compreensão preservada + repetição comprometida.",
+    core: [
+      { label: "Fluência preservada", test: (v) => v.fluency >= 1 },
+      { label: "Compreensão preservada", test: (v) => v.comprehension >= 1 },
+      { label: "Repetição comprometida", test: (v) => v.repetition <= 1 }
+    ],
+    support: [{ label: "Parafasia fonémica presente", test: (v) => v.phonemic >= 1 }]
+  },
+  global: {
+    ruleText: "Não fluente + compreensão comprometida + repetição comprometida.",
+    core: [
+      { label: "Fluência reduzida", test: (v) => v.fluency <= 1 },
+      { label: "Compreensão comprometida", test: (v) => v.comprehension <= 1 },
+      { label: "Repetição comprometida", test: (v) => v.repetition <= 1 }
+    ],
+    support: [{ label: "Nomeação comprometida", test: (v) => v.naming <= 1 }]
+  },
+  anomic: {
+    ruleText: "Fluente + compreensão preservada + repetição preservada + anomia.",
+    core: [
+      { label: "Fluência preservada", test: (v) => v.fluency >= 1 },
+      { label: "Compreensão preservada", test: (v) => v.comprehension >= 1 },
+      { label: "Repetição preservada", test: (v) => v.repetition >= 1 },
+      { label: "Nomeação comprometida", test: (v) => v.naming <= 1 }
+    ],
+    support: [{ label: "Baixo esforço articulatório", test: (v) => v.articulatory <= 1 }]
+  }
+};
+
+const symptomById = Object.fromEntries(SYMPTOMS.map((symptom) => [symptom.id, symptom]));
+
+const state = {
+  values: Object.fromEntries(SYMPTOMS.map((symptom) => [symptom.id, 1])),
+  showDefinitive: false
+};
+
+const ui = {
+  checklistForm: document.getElementById("checklistForm"),
+  cardsContainer: document.getElementById("cardsContainer"),
+  resultContainer: document.getElementById("resultContainer"),
+  rulesContainer: document.getElementById("rulesContainer"),
+  definitiveBtn: document.getElementById("definitiveBtn"),
+  resetBtn: document.getElementById("resetBtn")
+};
+
+function buildChecklist() {
+  ui.checklistForm.innerHTML = SYMPTOMS.map((symptom) => {
+    const choices = symptom.options
+      .map((option) => {
+        const inputId = `${symptom.id}-${option.value}`;
+        const checked = state.values[symptom.id] === option.value ? "checked" : "";
+        return `
+          <label class="option" for="${inputId}">
+            <input id="${inputId}" type="radio" name="${symptom.id}" value="${option.value}" ${checked}>
+            <span>${escapeHtml(option.label)}</span>
+          </label>
+        `;
+      })
+      .join("");
+
+    return `
+      <fieldset class="symptom">
+        <legend>
+          <span>${escapeHtml(symptom.label)}</span>
+          <button
+            type="button"
+            class="tip-btn"
+            aria-label="Ajuda para ${escapeHtml(symptom.label)}"
+            data-tip="${escapeHtml(symptom.help)}"
+            title="${escapeHtml(symptom.help)}"
+          >?</button>
+        </legend>
+        <div class="option-group" role="radiogroup" aria-label="${escapeHtml(symptom.label)}">
+          ${choices}
+        </div>
+        <p class="symptom-note">${escapeHtml(symptom.pedagogic)}</p>
+      </fieldset>
+    `;
+  }).join("");
+}
+
+function scoreAfasia(values) {
+  const totalWeight = SYMPTOMS.reduce((sum, symptom) => sum + symptom.weight, 0);
+
+  const scored = APHASIA_TYPES.map((type) => {
+    const profile = PROFILES[type.id];
+    let score = 0;
+
+    const details = SYMPTOMS.map((symptom) => {
+      const observed = Number(values[symptom.id]);
+      const expected = profile[symptom.id];
+      const distance = Math.abs(observed - expected);
+      const closeness = Math.max(0, 2 - distance) / 2;
+      const points = closeness * symptom.weight;
+      const weightedGap = distance * symptom.weight;
+      score += points;
+
+      return {
+        symptomId: symptom.id,
+        observed,
+        expected,
+        distance,
+        points,
+        weight: symptom.weight,
+        weightedGap
+      };
+    });
+
+    return {
+      ...type,
+      score,
+      compatibility: Math.round((score / totalWeight) * 100),
+      details
+    };
+  });
+
+  scored.sort((a, b) => {
+    if (b.score !== a.score) {
+      return b.score - a.score;
+    }
+    return a.label.localeCompare(b.label, "pt-PT");
+  });
+
+  return scored;
+}
+
+function buildCards(scores) {
+  ui.cardsContainer.innerHTML = scores
+    .map((item, index) => {
+      const barWidth = Math.max(0, Math.min(100, item.compatibility));
+      return `
+        <article class="card ${index === 0 ? "top" : ""}">
+          <div class="card-row">
+            <h3>${index + 1}. ${escapeHtml(item.label)}</h3>
+            <span class="percent">${item.compatibility}%</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" style="width: ${barWidth}%;"></div>
+          </div>
+          <p class="card-note">${escapeHtml(item.summary)}</p>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+function buildResult(scores) {
+  const top = scores[0];
+
+  const justificationCandidates = [...top.details]
+    .sort((a, b) => {
+      if (a.distance !== b.distance) {
+        return a.distance - b.distance;
+      }
+      return b.weight - a.weight;
+    })
+    .slice(0, 3)
+    .map((detail) => {
+      const symptom = symptomById[detail.symptomId];
+      return `${symptom.label}: observado "${optionLabel(symptom.id, detail.observed)}", consistente com ${top.label}.`;
+    });
+
+  const exclusionLines = scores.slice(1, 4).map((item) => {
+    const mainConflict = [...item.details]
+      .sort((a, b) => b.weightedGap - a.weightedGap)[0];
+
+    const symptom = symptomById[mainConflict.symptomId];
+
+    return `${item.label}: esperava "${optionLabel(symptom.id, mainConflict.expected)}" em ${symptom.label}, mas foi assinalado "${optionLabel(symptom.id, mainConflict.observed)}".`;
+  });
+
+  ui.resultContainer.innerHTML = `
+    <section class="result-block">
+      <p class="result-label">Diagnóstico sugerido (dinâmico)</p>
+      <h3>${escapeHtml(top.label)} <span class="badge">${top.compatibility}%</span></h3>
+      <p>${escapeHtml(top.summary)}</p>
+    </section>
+    <section class="result-block">
+      <h4>Justificação</h4>
+      <ul>${justificationCandidates.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul>
+    </section>
+    <section class="result-block">
+      <h4>Razão de exclusão</h4>
+      <ul>${exclusionLines.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul>
+    </section>
+  `;
+
+  if (!state.showDefinitive) {
+    ui.rulesContainer.hidden = true;
+    ui.rulesContainer.innerHTML = "";
+    return;
+  }
+
+  const definitive = resolveDefinitive(scores, state.values);
+  const checks = [...definitive.rule.core, ...definitive.rule.support].map((check) => {
+    const passed = check.test(state.values);
+    return `<li class="${passed ? "rule-pass" : "rule-fail"}">${passed ? "✓" : "✗"} ${escapeHtml(check.label)}</li>`;
+  });
+
+  const fallbackNote = definitive.usedFallback
+    ? "Nenhuma regra fechada foi cumprida integralmente; manteve-se o tipo com maior compatibilidade global."
+    : "Regra neoclássica central cumprida e confirmada com critérios de suporte.";
+
+  ui.rulesContainer.hidden = false;
+  ui.rulesContainer.innerHTML = `
+    <h3>Diagnóstico definitivo: ${escapeHtml(definitive.type.label)}</h3>
+    <p><strong>Regra:</strong> ${escapeHtml(definitive.rule.ruleText)}</p>
+    <p>${escapeHtml(fallbackNote)}</p>
+    <ul>${checks.join("")}</ul>
+  `;
+}
+
+function resolveDefinitive(scores, values) {
+  for (const type of scores) {
+    const rule = RULES[type.id];
+    if (!rule) {
+      continue;
+    }
+
+    if (rule.core.every((item) => item.test(values))) {
+      return { type, rule, usedFallback: false };
+    }
+  }
+
+  const fallbackType = scores[0];
+  return { type: fallbackType, rule: RULES[fallbackType.id], usedFallback: true };
+}
+
+function optionLabel(symptomId, value) {
+  const symptom = symptomById[symptomId];
+  const option = symptom.options.find((item) => item.value === value);
+  return option ? option.label : String(value);
+}
+
+function escapeHtml(text) {
+  return String(text)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function render() {
+  const scores = scoreAfasia(state.values);
+  buildCards(scores);
+  buildResult(scores);
+  ui.definitiveBtn.textContent = state.showDefinitive
+    ? "Ocultar diagnóstico definitivo"
+    : "Mostrar diagnóstico definitivo";
+}
+
+function resetChecklist() {
+  for (const symptom of SYMPTOMS) {
+    state.values[symptom.id] = 1;
+  }
+  state.showDefinitive = false;
+  buildChecklist();
+  render();
+}
+
+function init() {
+  buildChecklist();
+
+  ui.checklistForm.addEventListener("change", (event) => {
+    if (event.target instanceof HTMLInputElement && event.target.type === "radio") {
+      state.values[event.target.name] = Number(event.target.value);
+      render();
+    }
+  });
+
+  ui.definitiveBtn.addEventListener("click", () => {
+    state.showDefinitive = !state.showDefinitive;
+    render();
+  });
+
+  ui.resetBtn.addEventListener("click", resetChecklist);
+
+  render();
+}
+
+init();
+
+  </script>
+</body>
+</html>
+
